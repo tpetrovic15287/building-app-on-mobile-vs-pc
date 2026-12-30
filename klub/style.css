@@ -34,3 +34,4 @@ footer{background:#1f3f5c;color:#fff}footer p+p{margin-top:6px;font-size:14px}
 .note{background:var(--ball);color:#1c3145;padding-block:14px}
 .prose{max-width:68ch}.prose p{margin-bottom:14px}
 footer a{color:#fff}main a{color:var(--blue)}#toast button{flex:none}
+.prose h3{margin:28px 0 8px}.prose ol,.prose ul{margin:0 0 14px;padding-left:24px}.prose li{margin-bottom:6px;overflow-wrap:anywhere}
