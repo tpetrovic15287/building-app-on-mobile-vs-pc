@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table tennis club demo</title>
+<meta name="claude:search" content="Clickable demo of a table tennis club website with four views: visitor, member, editor and admin. Switch role to read news, book training sessions, see the league table, report ladder results, enter match scores, write posts, approve join requests and manage members. Red hall floor, blue table illustration. Also: sports club portal, membership site prototype.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160a0c);--ink:light-dark(#1b1013,#fbeff0);--mut:light-dark(#66565a,#c3aeb2);--line:light-dark(#e2d6d8,#46292e);--soft:light-dark(#fbf0f0,#261216);--red:#b81c2c;--blue:light-dark(#1450a8,#8bb8ff);--btn:#1450a8;--ball:#ffb52e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(16px,calc((100% - 1160px)/2),4vw)}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font:800 clamp(34px,5.5vw,52px)/1.05 Rubik,sans-serif}h2{font:800 32px/1.1 Rubik,sans-serif;margin-bottom:20px}h3{font-size:19px;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:500}
+button.p{background:var(--btn);border-color:var(--btn);color:#fff}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+input,select,textarea{width:100%;border:1px solid var(--mut);background:var(--bg);padding:9px 12px}textarea{min-height:120px}
+label{display:block;font-weight:500}label>*{margin-top:4px;font-weight:400}
+.view{background:#1b1013;color:#fff;padding-block:12px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:520px}
+.roles button{background:#3b272b;border:0;color:#fff;padding:8px 4px}.roles [aria-pressed=true]{background:var(--ball);color:#1b1013;font-weight:700}
+.view p{font-size:14px;margin-top:8px}
+header.band{background:var(--red);color:#fff;padding-block:10px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+header b{font-size:19px;font-weight:800}nav{display:flex;flex-wrap:wrap;gap:0 20px}
+nav a{color:#fff;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--ball);font-weight:700}
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);padding-block:0;padding-right:0;align-items:center;overflow:hidden}
+.hero>div{padding:32px 20px 32px 0}.hero p{margin:14px 0 20px;font-size:17px}.hero svg{display:block;width:100%;height:min(54vh,430px)}
+.hero button{background:#fff;color:#1b1013;border:0;font-weight:700}
+.item{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+.item p{max-width:68ch;white-space:pre-line}.m{color:var(--mut);font-size:14px}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:1px 9px;border-radius:5px;background:var(--soft);color:var(--ink);border:1px solid var(--line);margin-right:6px}
+.form{background:var(--soft);border-radius:12px;padding:20px;display:grid;gap:14px;margin-bottom:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:8px;max-width:340px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.rank{font:800 30px/1 Rubik;color:var(--blue);display:inline-block;width:52px}.me{background:var(--soft);padding-inline:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:12px 6px;text-align:right;border-top:1px solid var(--line)}th{font-weight:500;font-size:14px;color:var(--mut);border:0}th:nth-child(2),td:nth-child(2){text-align:left;width:50%}td:nth-child(2){font-weight:500}td:last-child{font-weight:800;font-size:19px;color:var(--blue)}tr.own{background:var(--soft)}.score{font:800 24px/1 Rubik,sans-serif;white-space:nowrap}
+@media(max-width:640px){table{font-size:14px}th,td{padding:12px 3px}th{font-size:13px}}
+footer{background:#0f3f88;color:#fff}footer p+p{margin-top:6px;font-size:14px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:#1b1013;color:#fff;border:1px solid #6a4a50;border-radius:10px;padding:10px 10px 10px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center}#toast[hidden]{display:none}#toast button{background:var(--ball);color:#1b1013;border:0}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);padding-left:0}.hero>div{padding:28px 16px 4px}.hero svg{height:270px}.item.w{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="band view"><div class="roles" id="roles" role="group" aria-label="View the site as"></div><p id="who"></p></div>
+<header class="band"><b id="club"></b><nav id="nav" aria-label="Main"></nav></header>
+<main id="main"></main>
+<footer class="band"><p id="foot"></p><p>Demo with sample people, sessions and posts. Changes stay in your browser. <button id="reset" data-a="reset" style="color:#fff;background:none;border-color:#fff;margin-left:6px">Reset demo</button></p></footer>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo" data-a="undo">Undo</button></div>
+<script>{
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),K='ttclub-demo-1',day=864e5;
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const ROLE={visitor:[null,'Not logged in: public news, session times and the join form.'],member:['u1','Members can book sessions, report ladder results and read members-only news.'],editor:['u2','Editors can do what members do, plus write news, change sessions and enter league scores.'],admin:['u3','Admins can do everything, plus approve people, set roles and change club details.']};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,ago=n=>{const d=new Date;d.setDate(d.getDate()-n);return ymd(d)};
+const seed=()=>({teams:[['t1','Topspin A',1],['t2','Topspin B',1],['t3','Harbour TTC',0],['t4','Northgate',0],['t5','Mill Lane',0]].map(([id,name,own])=>({id,name,own:!!own})),
+match:[['t1','t3',6,4,30],['t4','t2',5,5,29],['t5','t1',3,7,23],['t2','t3',4,6,22],['t4','t5',8,2,16],['t1','t2',5,5,15],['t3','t4',6,4,9],['t2','t5',7,3,8],['t4','t1',4,6,2]].map(([h,a,hs,as,n],i)=>({id:'g'+(i+1),h,a,hs,as,d:ago(n)})),
+n:100,club:'Topspin Table Tennis Club',venue:'Riverside Sports Hall, Hall 2',open:true,
+people:[['u1','Leo Marsh','member',1],['u2','Mina Okafor','editor',1],['u3','Tom Lindqvist','admin',1],['u4','Priya Nair','member',1],['u5','Jakub Zeman','member',0],['u6','Sara Bianchi','member',1],['u7','Owen Clarke','member',0]].map(([id,name,role,paid])=>({id,name,role,paid:!!paid})),
+req:[{id:'r1',name:'Elena Duarte',email:'elena@example.com',level:'Beginner'},{id:'r2',name:'Ben Aziz',email:'ben@example.com',level:'League player'}],
+sess:[{id:'s1',day:2,time:'18:30',name:'Beginners’ coaching',cap:12,b:['u7','u5']},{id:'s2',day:4,time:'19:00',name:'Club night',cap:16,b:['u2','u3','u4','u5','u6']},{id:'s3',day:6,time:'10:00',name:'Multiball drills',cap:4,b:['u2','u4','u6']}],
+ladder:['u6','u4','u2','u1','u5','u3','u7'],res:[],
+posts:[{id:'p1',t:'Open evening for new players',x:'Come and try a session for free. We have bats to borrow, and a coach will be there to help you get started.',pub:true,mem:false,by:'Mina Okafor',at:Date.now()-2*day},{id:'p2',t:'Doubles tournament: find a partner',x:'Pairs are drawn from the ladder so that every match is close. Tell Tom at club night if you need a partner.',pub:true,mem:true,by:'Tom Lindqvist',at:Date.now()-6*day},{id:'p3',t:'New tables have arrived',x:'Photos to follow once they are set up in Hall 2.',pub:false,mem:false,by:'Mina Okafor',at:Date.now()-day}]});
+let Z={S:seed(),role:'visitor',D:{},ed:null,q:''},prev=null,timer;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(Z))}catch{}};
+const lv=()=>['visitor','member','editor','admin'].indexOf(Z.role),me=()=>ROLE[Z.role][0],P=id=>Z.S.people.find(p=>p.id===id),nm=id=>P(id)?.name||'Former member';
+const btn=(a,id,t,c='',x='')=>`<button id="${a}-${e(id)}" data-a="${a}" data-i="${e(id)}" class="${c}" ${x}>${t}</button>`;
+const opt=(v,t,s)=>`<option value="${e(v)}" ${v==s?'selected':''}>${e(t)}</option>`;
+const inp=(id,l,v='',x='')=>`<label>${l}<input id="${id}" value="${e(v)}" ${x}></label>`;
+const date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function next(){const n=new Date;return Z.S.sess.map(s=>{const d=new Date(n),[h,m]=s.time.split(':');d.setDate(d.getDate()+(s.day-d.getDay()+7)%7);d.setHours(h,m,0,0);if(d<n)d.setDate(d.getDate()+7);return{s,d}}).sort((a,b)=>a.d-b.d)[0]}
+const art=`<svg viewBox="0 0 700 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Blue table tennis table with a bat and ball"><path d="M60 395 640 395 720 430H0z" fill="#8e1322"/><path d="M120 345h16v85h-16zM560 345h16v85h-16z" fill="#1b1013"/><path d="M205 135H495L665 345H35z" fill="#1a63c9"/><path d="M350 135H495L665 345H350z" fill="#1757b3"/><path d="M35 345H665v17H35z" fill="#0c3878"/><path d="M205 135H495L665 345H35z" fill="none" stroke="#fff" stroke-width="6"/><path d="M350 135V345" stroke="#fff" stroke-width="3"/><path d="M118 176H582V222H118z" fill="#10233f" opacity=".72"/><path d="M118 188H582M118 200H582M118 211H582${Array.from({length:38},(_,i)=>`M${130+i*12} 176V222`).join('')}" stroke="#cfe0f7" stroke-width=".7" opacity=".6"/><path d="M116 173H584v7H116z" fill="#fff"/><path d="M110 168h9v60h-9zM581 168h9v60h-9z" fill="#1b1013"/><ellipse cx="262" cy="292" rx="22" ry="6" fill="#0c3878"/><path d="M590 60Q400 20 262 262" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round"/><circle cx="262" cy="262" r="19" fill="#ffb52e"/><path d="M276 249a19 19 0 0 1-28 26 22 22 0 0 0 28-26" fill="#e08a10"/><ellipse cx="500" cy="330" rx="95" ry="14" fill="#0c3878"/><g transform="rotate(-38 500 240)"><path d="M484 300h32l5 92q-21 12-42 0z" fill="#d99a58"/><path d="M501 300h15l5 92q-9 6-20 6z" fill="#b3743a"/><ellipse cx="500" cy="232" rx="76" ry="84" fill="#e9b678"/><path d="M430 224a70 78 0 0 1 140 0q0 44-34 62h-72q-34-18-34-62" fill="#e52b3d"/><path d="M550 172q20 22 20 52 0 44-34 62h-40q58-40 54-114" fill="#bd1c2d"/><path d="M462 288h76l-18 20h-40z" fill="#d99a58"/></g></svg>`;
+const V={
+home(){const S=Z.S,n=next(),L=lv(),list=S.posts.filter(p=>L>1||p.pub).sort((a,b)=>b.at-a.at),x=Z.ed?.k==='post'?Z.ed.id:null,c=S.posts.find(p=>p.id===x)||{pub:true};
+return `<section class="band hero"><div><h1>${L?'Hello, '+e(nm(me()).split(' ')[0]):'Play table tennis with us'}</h1><p>${n?`Next up: ${e(n.s.name)}, ${DAYS[n.s.day]} at ${e(n.s.time)}<br>`:''}${e(S.venue)}</p>${btn('go',L?'sessions':'join',L?'Book a place':'Join the club')}</div>${art}</section>
+<section class="band"><h2>Club news</h2>${L>1?(Z.ed?.k==='post'?`<form class="form" id="f-post">${inp('pt','Title',c.t,'required maxlength="90"')}<label>Text<textarea id="px" required>${e(c.x)}</textarea></label><div class="two"><label>Who can read it<select id="pm">${opt('0','Everyone',c.mem?1:0)}${opt('1','Members only',c.mem?1:0)}</select></label><label>Status<select id="pp">${opt('1','Published',c.pub?1:0)}${opt('0','Draft',c.pub?1:0)}</select></label></div><div class="act"><button class="p" id="psave">Save post</button>${btn('cancel','post','Cancel','','type="button"')}</div></form>`:`<p style="margin-bottom:20px">${btn('edit-post','new','Write a post','p')}</p>`):''}
+${list.map(p=>{const lock=p.mem&&!L;return `<article class="item w"><div><h3>${e(p.t)}</h3><p class="m">${p.pub?'':'<span class="tag">Draft</span>'}${p.mem?'<span class="tag">Members only</span>':''}${date(p.at)}, ${e(p.by)}</p><p>${lock?'Log in as a member to read this post.':e(p.x)}</p></div>${L>1?`<div class="act">${btn('edit-post',p.id,'Edit')}${btn('del-post',p.id,'Delete')}</div>`:''}</article>`}).join('')||'<p>No news yet.</p>'}</section>`},
+sessions(){const S=Z.S,L=lv(),c=S.sess.find(s=>s.id===Z.ed?.id)||{day:1,time:'19:00',cap:12};
+return `<section class="band"><h2>Weekly sessions</h2>${L>1?(Z.ed?.k==='sess'?`<form class="form" id="f-sess">${inp('sn','Session name',c.name,'required maxlength="60"')}<div class="two"><label>Day<select id="sd">${DAYS.map((d,i)=>opt(i,d,c.day)).join('')}</select></label>${inp('st','Start time',c.time,'type="time" required')}${inp('sc','Places',c.cap,`type="number" min="${Math.max(1,c.b?.length||0)}" max="99" required`)}</div><div class="act"><button class="p" id="ssave">Save session</button>${btn('cancel','sess','Cancel','','type="button"')}</div></form>`:`<p style="margin-bottom:20px">${btn('edit-sess','new','Add a session','p')}</p>`):''}
+${[...S.sess].sort((a,b)=>(a.day+6)%7-(b.day+6)%7||a.time.localeCompare(b.time)).map(s=>{const mine=s.b.includes(me()),left=s.cap-s.b.length;return `<article class="item w"><div><h3>${DAYS[s.day]} ${e(s.time)}: ${e(s.name)}</h3><p class="m">${left>0?`${left} of ${s.cap} places left`:'Full'}${L&&s.b.length?'. Booked: '+s.b.map(i=>e(nm(i))).join(', '):''}</p><div class="bar"><i style="width:${s.b.length/s.cap*100}%"></i></div></div><div class="act">${L?btn('book',s.id,mine?'Cancel my place':left>0?'Book':'Full',mine?'':'p',!mine&&left<1?'disabled':''):''}${L>1?btn('edit-sess',s.id,'Edit')+btn('del-sess',s.id,'Delete'):''}</div></article>`}).join('')||'<p>No sessions yet.</p>'}${L?'':`<p style="margin-top:16px">${btn('go','join','Join to book a place','p')}</p>`}</section>`},
+league(){const S=Z.S,L=lv(),E=Z.ed,T=id=>S.teams.find(t=>t.id===id)?.name||'',c=S.match.find(m=>m.id===E?.id)||{h:S.teams[0]?.id,a:S.teams[1]?.id,d:ymd(new Date)},ct=S.teams.find(t=>t.id===E?.id)||{};
+const rows=S.teams.map(t=>{const x={t,p:0,w:0,d:0,l:0,g:0};for(const m of S.match){if(m.h!==t.id&&m.a!==t.id)continue;const g=m.h===t.id?m.hs-m.as:m.as-m.hs;x.p++;x.g+=g;g>0?x.w++:g<0?x.l++:x.d++}x.pts=x.w*2+x.d;return x}).sort((a,b)=>b.pts-a.pts||b.g-a.g||a.t.name.localeCompare(b.t.name));
+return `<section class="band"><h2>League table</h2><table><thead><tr><th>#</th><th>Team</th>${[['P','Played'],['W','Won'],['D','Drawn'],['L','Lost'],['+/−','Games difference'],['Pts','Points']].map(h=>`<th scope="col" title="${h[1]}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.t.own?'own':''}"><td>${i+1}</td><td>${e(x.t.name)}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.g>0?'+':x.g<0?'−':''}${Math.abs(x.g)}</td><td>${x.pts}</td></tr>`).join('')}</tbody></table>
+<p class="m" style="margin-top:12px">Win 2 points, draw 1, loss 0. Level teams are split by games won minus games lost (+/−). Our teams are shaded.</p>
+<h2 style="margin-top:44px">Match results</h2>${L>1?(E?.k==='match'?`<form class="form" id="f-match"><div class="two"><label>Home team<select id="mh">${S.teams.map(t=>opt(t.id,t.name,c.h)).join('')}</select></label>${inp('mhs','Home score',c.hs,'type="number" min="0" max="99" required')}<label>Away team<select id="ma">${S.teams.map(t=>opt(t.id,t.name,c.a)).join('')}</select></label>${inp('mas','Away score',c.as,'type="number" min="0" max="99" required')}${inp('md','Date played',c.d,'type="date" required')}</div><div class="act"><button class="p" id="msave">Save score</button>${btn('cancel','match','Cancel','','type="button"')}</div></form>`:`<p style="margin-bottom:20px">${btn('edit-match','new','Add a score','p',S.teams.length<2?'disabled':'')}</p>`):''}
+${[...S.match].sort((a,b)=>b.d.localeCompare(a.d)).map(m=>`<article class="item w"><div><h3>${e(T(m.h))} <span class="score">${+m.hs}–${+m.as}</span> ${e(T(m.a))}</h3><p class="m">${date(m.d+'T12:00')}</p></div>${L>1?`<div class="act">${btn('edit-match',m.id,'Edit')}${btn('del-match',m.id,'Delete')}</div>`:''}</article>`).join('')||'<p>No scores yet.</p>'}
+${L>1?`<h2 style="margin-top:44px">Teams</h2>${E?.k==='team'?`<form class="form" id="f-team"><div class="two">${inp('tn','Team name',ct.name,'required maxlength="40"')}<label>Whose team<select id="to">${opt('1','Our club',ct.own?1:0)}${opt('0','Another club',ct.own?1:0)}</select></label></div><div class="act"><button class="p" id="tsave">Save team</button>${btn('cancel','team','Cancel','','type="button"')}</div></form>`:`<p style="margin-bottom:20px">${btn('edit-team','new','Add a team','p')}</p>`}${S.teams.map(t=>`<div class="item"><h3>${e(t.name)}</h3><div class="act">${btn('edit-team',t.id,'Edit')}${btn('del-team',t.id,'Remove')}</div></div>`).join('')}`:''}</section>`},
+ladder(){const S=Z.S;return `<section class="band"><h2>Club ladder</h2><form class="form" id="f-res"><p>Beat someone above you and you take their place.</p><div class="two"><label>Opponent<select id="ro">${S.ladder.filter(i=>i!==me()).map(i=>opt(i,nm(i))).join('')}</select></label><label>Result<select id="rw">${opt('1','I won')}${opt('0','I lost')}</select></label><label>Games<select id="rs">${['3–0','3–1','3–2'].map(s=>opt(s,s)).join('')}</select></label></div><div><button class="p" id="rsave">Report result</button></div></form>
+${S.ladder.map((id,i)=>`<div class="item ${id===me()?'me':''}"><h3><span class="rank">${i+1}</span>${e(nm(id))}${id===me()?' (you)':''}</h3></div>`).join('')}
+${S.res.length?`<h2 style="margin-top:40px">Latest results</h2>${S.res.slice(0,8).map(r=>`<p class="item">${e(r.w)} beat ${e(r.l)} ${e(r.s)}</p>`).join('')}`:''}</section>`},
+join(){return `<section class="band"><h2>Join the club</h2>${Z.S.open?`<form class="form" id="f-join"><p>Send a request and an admin will approve it. To see that happen, switch to Admin afterwards.</p><div class="two">${inp('jn','Your name','','required maxlength="60" autocomplete="off"')}${inp('je','Email','','type="email" required autocomplete="off"')}<label>Level<select id="jl">${['Beginner','Social player','League player'].map(s=>opt(s,s)).join('')}</select></label></div><div><button class="p" id="jsave">Send request</button></div></form>`:'<p>We are full at the moment. Please check back soon.</p>'}</section>`},
+people(){const S=Z.S,A=lv()>2,l=S.people.filter(p=>p.name.toLowerCase().includes(Z.q.toLowerCase()));
+return `<section class="band">${A?`<h2>Join requests</h2>${S.req.map(r=>`<div class="item w"><div><h3>${e(r.name)}</h3><p class="m">${e(r.level)}, ${e(r.email)}</p></div><div class="act">${btn('yes',r.id,'Approve','p')}${btn('no',r.id,'Decline')}</div></div>`).join('')||'<p class="m">No requests waiting.</p>'}<h2 style="margin-top:44px">Members</h2>`:'<h2>Members</h2>'}
+<label style="margin-bottom:18px">Search by name<input id="q" type="search" value="${e(Z.q)}"></label>
+${l.map(p=>{const d=['u1','u2','u3'].includes(p.id);return `<div class="item w"><div><h3>${e(p.name)}</h3><p class="m">${p.role[0].toUpperCase()+p.role.slice(1)}${A?p.paid?', fee paid':', fee due':''}${A&&d?'. Role is fixed because the demo uses this person.':''}</p></div>${A?`<div class="act">${btn('paid',p.id,p.paid?'Mark fee due':'Mark fee paid')}${d?'':`<select id="role-${e(p.id)}" data-role="${e(p.id)}" aria-label="Role for ${e(p.name)}" style="width:auto">${['member','editor','admin'].map(r=>opt(r,r[0].toUpperCase()+r.slice(1),p.role)).join('')}</select>${btn('rm',p.id,'Remove')}`}</div>`:''}</div>`}).join('')||'<p>No one matches that name.</p>'}</section>`},
+club(){const S=Z.S;return `<section class="band"><h2>Club details</h2><form class="form" id="f-club">${inp('cn','Club name',S.club,'required maxlength="60"')}${inp('cv','Venue',S.venue,'required maxlength="90"')}<label>New members<select id="co">${opt('1','Accepting requests',S.open?1:0)}${opt('0','Closed for now',S.open?1:0)}</select></label><div><button class="p" id="csave">Save details</button></div></form></section>`}};
+const NAV=[['home','News',0],['sessions','Sessions',0],['league','League',0],['join','Join',0,0],['ladder','Ladder',1],['people','Members',1],['club','Club details',3]];
+const nav=()=>NAV.filter(n=>lv()>=n[2]&&(n[3]==null||lv()<=n[3]));
+function view(){const h=location.hash.slice(1);return nav().some(n=>n[0]===h)?h:'home'}
+function draw(){const f=document.activeElement?.id,v=view(),S=Z.S;
+$('roles').innerHTML=Object.keys(ROLE).map(r=>`<button id="as-${r}" data-a="as" data-i="${r}" aria-pressed="${r===Z.role}">${r[0].toUpperCase()+r.slice(1)}</button>`).join('');
+$('who').textContent=(me()?nm(me())+'. ':'')+ROLE[Z.role][1];$('club').textContent=S.club;$('foot').textContent=S.club+', '+S.venue;
+$('nav').innerHTML=nav().map(n=>`<a id="n-${n[0]}" href="#${n[0]}" ${n[0]===v?'aria-current="page"':''}>${n[1]}${n[0]==='people'&&lv()>2&&S.req.length?` (${S.req.length})`:''}</a>`).join('');
+$('main').innerHTML=V[v]();for(const i in Z.D)if($(i))$(i).value=Z.D[i];if(f)$(f)?.focus({preventScroll:true});save()}
+function toast(m,u){$('tmsg').textContent=m;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
+function act(m,fn){prev=JSON.stringify(Z.S);fn(Z.S);draw();toast(m,true)}
+const drop=(a,id)=>{const i=a.findIndex(x=>(x.id??x)===id);if(i>=0)a.splice(i,1)};
+const clear=()=>{Z.D={};Z.ed=null};
+const A={as(i){Z.role=i;clear();$('toast').hidden=true;draw()},go(i){location.hash=i;scrollTo(0,0)},
+undo(){if(prev)Z.S=JSON.parse(prev);prev=null;$('toast').hidden=true;draw()},
+reset(){const p=JSON.stringify(Z.S);Z.S=seed();clear();Z.q='';prev=p;draw();toast('Demo reset',true)},cancel(){clear();draw()},
+'edit-post'(id){clear();Z.ed={k:'post',id};draw();$('pt').focus()},'edit-sess'(id){clear();Z.ed={k:'sess',id};draw();$('sn').focus()},
+'edit-match'(id){clear();Z.ed={k:'match',id};draw();$('mh').focus()},'edit-team'(id){clear();Z.ed={k:'team',id};draw();$('tn').focus()},
+'del-match'(id){clear();act('Score deleted',S=>drop(S.match,id))},'del-team'(id){clear();act('Team and its scores removed',S=>{drop(S.teams,id);S.match=S.match.filter(m=>m.h!==id&&m.a!==id)})},
+'del-post'(id){clear();act('Post deleted',S=>drop(S.posts,id))},'del-sess'(id){clear();act('Session deleted',S=>drop(S.sess,id))},
+book(id){const s=Z.S.sess.find(s=>s.id===id),on=s.b.includes(me());act(on?'Place cancelled':'Place booked',()=>on?drop(s.b,me()):s.b.push(me()))},
+yes(id){const r=Z.S.req.find(r=>r.id===id);act(r.name+' is now a member',S=>{const n='u'+S.n++;S.people.push({id:n,name:r.name,role:'member',paid:false});S.ladder.push(n);drop(S.req,id)})},
+no(id){act('Request declined',S=>drop(S.req,id))},paid(id){act('Fee updated',()=>{P(id).paid=!P(id).paid})},
+rm(id){act(nm(id)+' removed',S=>{drop(S.people,id);drop(S.ladder,id);S.sess.forEach(s=>drop(s.b,id))})}};
+const val=i=>$(i).value.trim();
+const F={
+'f-post'(){const o={t:val('pt'),x:val('px'),mem:val('pm')==='1',pub:val('pp')==='1'},id=Z.ed.id;return['Post saved',S=>{const p=S.posts.find(p=>p.id===id);p?Object.assign(p,o):S.posts.push({id:'p'+S.n++,by:nm(me()),at:Date.now(),...o})}]},
+'f-sess'(){const o={name:val('sn'),day:+val('sd'),time:val('st'),cap:+val('sc')},id=Z.ed.id;return['Session saved',S=>{const s=S.sess.find(s=>s.id===id);s?Object.assign(s,o):S.sess.push({id:'s'+S.n++,b:[],...o})}]},
+'f-match'(){const o={h:val('mh'),a:val('ma'),hs:+val('mhs'),as:+val('mas'),d:val('md')},id=Z.ed.id;return['Score saved, table updated',S=>{const m=S.match.find(m=>m.id===id);m?Object.assign(m,o):S.match.push({id:'g'+S.n++,...o})}]},
+'f-team'(){const o={name:val('tn'),own:val('to')==='1'},id=Z.ed.id;return['Team saved',S=>{const t=S.teams.find(t=>t.id===id);t?Object.assign(t,o):S.teams.push({id:'t'+S.n++,...o})}]},
+'f-res'(){const o=val('ro'),won=val('rw')==='1',s=val('rs'),w=won?me():o,l=won?o:me();return['Result reported',S=>{const a=S.ladder,i=a.indexOf(w),j=a.indexOf(l);if(i>j){a.splice(i,1);a.splice(j,0,w)}S.res.unshift({w:nm(w),l:nm(l),s})}]},
+'f-join'(){const r={name:val('jn'),email:val('je'),level:val('jl')};return['Request sent. Switch to Admin to approve it.',S=>S.req.push({id:'r'+S.n++,...r})]},
+'f-club'(){const o={club:val('cn'),venue:val('cv'),open:val('co')==='1'};return['Club details saved',S=>Object.assign(S,o)]}};
+function start(d){try{const s=d?.S?d:JSON.parse(localStorage.getItem(K));if(s?.S)Z={...Z,...s,S:{...seed(),...s.S}}}catch{}
+document.addEventListener('click',v=>{const b=v.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.i)});
+document.addEventListener('submit',v=>{v.preventDefault();for(const x of v.target.querySelectorAll('input[required],textarea'))if(!x.value.trim()){x.value='';x.reportValidity();return}if(v.target.id==='f-match'&&val('mh')===val('ma'))return toast('Choose two different teams');const[m,fn]=F[v.target.id]();clear();act(m,fn)});
+document.addEventListener('input',v=>{const t=v.target;if(t.id==='q'){Z.q=t.value;const p=t.selectionStart;draw();$('q').setSelectionRange(p,p)}else if(t.dataset.role)act('Role changed',()=>{P(t.dataset.role).role=t.value});else{Z.D[t.id]=t.value;save()}});
+addEventListener('hashchange',()=>{clear();draw()});draw()}
+const h=window.claude?.hot;h?.snapshot?.(()=>Z);h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
