@@ -12,3 +12,7 @@
 4. Put the project URL and the **publishable** key in `klub/config.js`. Never put a secret or `service_role` key in this repository.
 5. Register on the live site, then run `select private.make_admin('your email');` in the SQL Editor.
 6. For password reset emails, set up custom SMTP, and set the Site URL and a Redirect URL to the address of the live site.
+
+## Changing the live site
+
+Run `./stamp.sh` after changing files in `klub/`, before committing.

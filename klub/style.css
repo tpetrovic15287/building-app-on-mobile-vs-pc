@@ -35,4 +35,7 @@ footer{background:#1f3f5c;color:#fff}footer p+p{margin-top:6px;font-size:14px}
 .prose{max-width:68ch}.prose p{margin-bottom:14px}
 footer a{color:#fff}main a{color:var(--blue)}#toast button{flex:none}
 .prose h3{margin:28px 0 8px}.prose ol,.prose ul{margin:0 0 14px;padding-left:24px}.prose li{margin-bottom:6px;overflow-wrap:anywhere}
-header.band b{flex:1 1 0}.langs{display:flex;gap:4px;flex:none}.langs button{background:none;border-color:transparent;color:#fff;padding:8px 10px;min-width:44px}.langs [aria-pressed=true]{background:#1f3f5c;font-weight:700}header.band nav{flex:1 1 100%}
+.langs{display:flex;flex:none;align-items:center;font-size:14px}header.band b{flex:1 1 0}header.band nav{flex:1 1 100%}
+.langs button{background:none;border:0;border-radius:4px;color:#fff;padding:0 8px;min-height:44px;font-size:14px;font-weight:400;opacity:.8}.langs button+button{margin-right:-8px}
+.langs span{width:1px;height:14px;background:#fff;opacity:.5}.langs [aria-pressed=true]{font-weight:700;opacity:1;text-decoration:underline;text-decoration-color:var(--ball);text-decoration-thickness:2px;text-underline-offset:5px}
+header.band{column-gap:12px}@media(max-width:640px){header b{font-size:18px}}
