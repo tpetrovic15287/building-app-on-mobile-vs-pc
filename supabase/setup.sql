@@ -47,6 +47,11 @@ create function private.admins_left() returns void language plpgsql set search_p
 create function private.join_ladder(p uuid) returns void language sql set search_path='' as $$
   insert into public.ladder select p,coalesce(max(pos),0)+1 from public.ladder on conflict do nothing $$;
 
+-- Admin accounts don't play: they are never on the ladder and never take a place at a session.
+create function private.stop_playing(p uuid) returns void language sql set search_path='' as $$
+  delete from public.ladder where user_id=p;
+  delete from public.bookings where user_id=p and on_date>=(now() at time zone 'Europe/Zagreb')::date $$;
+
 -- Every new account starts as 'pending'. Only the name and level are taken from the form.
 create function private.new_user() returns trigger language plpgsql security definer set search_path='' as $$
 begin
@@ -62,7 +67,7 @@ create function private.make_admin(p_email text) returns text language plpgsql s
 declare u uuid; begin
   select id into u from auth.users where lower(email)=lower(trim(p_email));
   if u is null then raise exception 'No account with that email. Register on the club page first.'; end if;
-  update public.profiles set role='admin' where id=u; delete from public.ladder where user_id=u; return 'OK, admin: '||p_email;
+  update public.profiles set role='admin' where id=u; perform private.stop_playing(u); return 'OK, admin: '||p_email;
 end $$;
 revoke all on all functions in schema private from public;
 
@@ -126,6 +131,7 @@ create function public.delete_item(p_kind text,p_id bigint) returns void languag
 create function public.book(p_session bigint,p_date date,p_on boolean) returns void language plpgsql security definer set search_path='' as $$
 declare s public.sessions; begin
   perform private.need(1);
+  if private.lvl()=3 and p_on then raise exception 'Administratorski račun ne može rezervirati mjesto.'; end if;
   select * into s from public.sessions where id=p_session for update;
   if not found or p_date is distinct from private.next_date(s.day,s.start_time) then raise exception 'Termin se promijenio. Provjerite novi raspored.'; end if;
   if not p_on then delete from public.bookings where session_id=p_session and on_date=p_date and user_id=auth.uid(); return; end if;
@@ -148,8 +154,7 @@ create function public.set_role(p_user uuid,p_role text) returns void language p
   if p_role not in('member','editor','admin') then raise exception 'Nepoznata uloga.'; end if;
   lock table public.profiles in share row exclusive mode;
   update public.profiles set role=p_role where id=p_user;
-  -- Admin accounts don't play: they are never on the ladder.
-  if p_role='admin' then delete from public.ladder where user_id=p_user; elsif found then perform private.join_ladder(p_user); end if;
+  if p_role='admin' then perform private.stop_playing(p_user); elsif found then perform private.join_ladder(p_user); end if;
   perform private.admins_left(); end $$;
 
 create function public.set_paid(p_user uuid,p_paid boolean) returns void language plpgsql security definer set search_path='' as $$ begin
