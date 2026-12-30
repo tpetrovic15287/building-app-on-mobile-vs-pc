@@ -11,5 +11,4 @@
 3. In the email sign-in settings, turn off "Confirm email" (an admin approves each account instead) and set the minimum password length to 8.
 4. Put the project URL and the **publishable** key in `klub/config.js`. Never put a secret or `service_role` key in this repository.
 5. Register on the live site, then run `select private.make_admin('your email');` in the SQL Editor.
-
-Password reset by email needs custom SMTP and is not built yet.
+6. For password reset emails, set up custom SMTP, and set the Site URL and a Redirect URL to the address of the live site.
