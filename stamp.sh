@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run after changing anything in klub/, klub-stari/ or novi-dizajn/ and before committing. It puts a fingerprint of each file in its
+# Run after changing anything in klub/, klub-stari/, novi-dizajn/ or fotoklub/ and before committing. It puts a fingerprint of each file in its
 # address, so phones never mix a new page with old saved files.
 cd "$(dirname "$0")/klub" || exit 1
 stamp() {
@@ -13,4 +13,6 @@ stamp style.css config.js app.js
 cd ../klub-stari || exit 1
 stamp style.css config.js app.js
 cd ../novi-dizajn || exit 1
+stamp style.css mock.js app.js
+cd ../fotoklub || exit 1
 stamp style.css mock.js app.js
