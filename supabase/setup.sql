@@ -62,7 +62,7 @@ create function private.make_admin(p_email text) returns text language plpgsql s
 declare u uuid; begin
   select id into u from auth.users where lower(email)=lower(trim(p_email));
   if u is null then raise exception 'No account with that email. Register on the club page first.'; end if;
-  update public.profiles set role='admin' where id=u; perform private.join_ladder(u); return 'OK, admin: '||p_email;
+  update public.profiles set role='admin' where id=u; delete from public.ladder where user_id=u; return 'OK, admin: '||p_email;
 end $$;
 revoke all on all functions in schema private from public;
 
@@ -147,7 +147,9 @@ create function public.set_role(p_user uuid,p_role text) returns void language p
   perform private.need(3);
   if p_role not in('member','editor','admin') then raise exception 'Nepoznata uloga.'; end if;
   lock table public.profiles in share row exclusive mode;
-  update public.profiles set role=p_role where id=p_user; if found then perform private.join_ladder(p_user); end if;
+  update public.profiles set role=p_role where id=p_user;
+  -- Admin accounts don't play: they are never on the ladder.
+  if p_role='admin' then delete from public.ladder where user_id=p_user; elsif found then perform private.join_ladder(p_user); end if;
   perform private.admins_left(); end $$;
 
 create function public.set_paid(p_user uuid,p_paid boolean) returns void language plpgsql security definer set search_path='' as $$ begin
