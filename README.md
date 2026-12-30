@@ -1,1 +1,15 @@
-# building-app-on-mobile-vs-pc
+# Table tennis club site
+
+- `index.html`: clickable demo with sample data, saved only in the browser.
+- `klub/`: the live site with real accounts (static files, served by GitHub Pages).
+- `supabase/setup.sql`: the database for the live site.
+
+## Setting up the live site
+
+1. Create a Supabase project in an EU region.
+2. In the SQL Editor, run all of `supabase/setup.sql` once.
+3. In the email sign-in settings, turn off "Confirm email" (an admin approves each account instead) and set the minimum password length to 8.
+4. Put the project URL and the **publishable** key in `klub/config.js`. Never put a secret or `service_role` key in this repository.
+5. Register on the live site, then run `select private.make_admin('your email');` in the SQL Editor.
+
+Password reset by email needs custom SMTP and is not built yet.
