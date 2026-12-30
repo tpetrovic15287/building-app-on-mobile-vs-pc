@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo stolnoteniskog kluba</title>
-<meta name="claude:search" content="Clickable demo of a table tennis club website, written in Croatian, with four views: guest, member, editor and admin. Switch role to read news, book training sessions, see the league table, report ladder results, enter match scores, write posts, approve join requests and manage members. Red hall floor, blue table illustration. Also: stolnoteniski klub, sports club portal, membership site prototype.">
+<meta name="claude:search" content="Clickable demo of a table tennis club website, written in Croatian, with four views: guest, member, editor and admin. Switch role to read news, book training sessions, see the league table, report ladder results, enter match scores, write posts, approve join requests and manage members. Calm light blue look with a table and bat illustration. Also: stolnoteniski klub, sports club portal, membership site prototype.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#160a0c);--ink:light-dark(#1b1013,#fbeff0);--mut:light-dark(#66565a,#c3aeb2);--line:light-dark(#e2d6d8,#46292e);--soft:light-dark(#fbf0f0,#261216);--red:#b81c2c;--blue:light-dark(#1450a8,#8bb8ff);--btn:#1450a8;--ball:#ffb52e}
+:root{color-scheme:light dark;--bg:light-dark(#fbfdff,#0f1c29);--ink:light-dark(#1c3145,#e6eff7);--mut:light-dark(#536a7f,#a5b9ca);--line:light-dark(#d3e0ea,#2c4257);--soft:light-dark(#edf5fb,#182a3b);--head:#2f6391;--sky:light-dark(#d5e8f6,#1b3a55);--blue:light-dark(#2f6391,#92c4ec);--btn:#2f6391;--ball:#f6cf7a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -12,19 +12,19 @@ h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font:800 clamp(34px,5.5vw,52px)/1.
 button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px}
 button{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:500}
 button.p{background:var(--btn);border-color:var(--btn);color:#fff}button:disabled{opacity:.55;cursor:default}
-:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+:focus-visible{outline:3px solid #d99a2b;outline-offset:2px}
 input,select,textarea{width:100%;border:1px solid var(--mut);background:var(--bg);padding:9px 12px}textarea{min-height:120px}
 label{display:block;font-weight:500}label>*{margin-top:4px;font-weight:400}
-.view{background:#1b1013;color:#fff;padding-block:12px}
+.view{background:#1f3f5c;color:#fff;padding-block:12px}
 .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:520px}
-.roles button{background:#3b272b;border:0;color:#fff;padding:8px 4px}.roles [aria-pressed=true]{background:var(--ball);color:#1b1013;font-weight:700}
+.roles button{background:#34597a;border:0;color:#fff;padding:8px 4px}.roles [aria-pressed=true]{background:var(--ball);color:#1c3145;font-weight:700}
 .view p{font-size:14px;margin-top:8px}
-header.band{background:var(--red);color:#fff;padding-block:10px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+header.band{background:var(--head);color:#fff;padding-block:10px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
 header b{font-size:19px;font-weight:800}nav{display:flex;flex-wrap:wrap;gap:0 20px}
 nav a{color:#fff;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--ball);font-weight:700}
-.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);padding-block:0;padding-right:0;align-items:center;overflow:hidden}
+.hero{background:var(--sky);color:var(--ink);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);padding-block:0;padding-right:0;align-items:center;overflow:hidden}
 .hero>div{padding:32px 20px 32px 0}.hero p{margin:14px 0 20px;font-size:17px}.hero svg{display:block;width:100%;height:min(54vh,430px)}
-.hero button{background:#fff;color:#1b1013;border:0;font-weight:700}
+.hero button{background:var(--btn);color:#fff;border:0;font-weight:700}
 .item{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
 .item p{max-width:68ch;white-space:pre-line}.m{color:var(--mut);font-size:14px}
 .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -35,8 +35,8 @@ nav a{color:#fff;text-decoration:none;padding:10px 0;border-bottom:3px solid tra
 .rank{font:800 30px/1 Rubik;color:var(--blue);display:inline-block;width:52px}.me{background:var(--soft);padding-inline:12px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:12px 6px;text-align:right;border-top:1px solid var(--line)}th{font-weight:500;font-size:14px;color:var(--mut);border:0}th:nth-child(2),td:nth-child(2){text-align:left;width:50%}td:nth-child(2){font-weight:500}td:last-child{font-weight:800;font-size:19px;color:var(--blue)}tr.own{background:var(--soft)}.score{font:800 24px/1 Rubik,sans-serif;white-space:nowrap}
 @media(max-width:640px){table{font-size:14px}th,td{padding:12px 3px}th{font-size:13px}}
-footer{background:#0f3f88;color:#fff}footer p+p{margin-top:6px;font-size:14px}
-#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:#1b1013;color:#fff;border:1px solid #6a4a50;border-radius:10px;padding:10px 10px 10px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center}#toast[hidden]{display:none}#toast button{background:var(--ball);color:#1b1013;border:0}
+footer{background:#1f3f5c;color:#fff}footer p+p{margin-top:6px;font-size:14px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:#1f3f5c;color:#fff;border:1px solid #5d82a3;border-radius:10px;padding:10px 10px 10px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center}#toast[hidden]{display:none}#toast button{background:var(--ball);color:#1c3145;border:0}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);padding-left:0}.hero>div{padding:28px 16px 4px}.hero svg{height:270px}.item.w{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div class="band view"><div class="roles" id="roles" role="group" aria-label="Prikaži stranicu kao"></div><p id="who"></p></div>
@@ -68,7 +68,7 @@ const opt=(v,t,s)=>`<option value="${e(v)}" ${v==s?'selected':''}>${e(t)}</optio
 const inp=(id,l,v='',x='')=>`<label>${l}<input id="${id}" value="${e(v)}" ${x}></label>`;
 const date=t=>new Date(t).toLocaleDateString('hr-HR',{day:'numeric',month:'long',year:'numeric'});
 function next(){const n=new Date;return Z.S.sess.map(s=>{const d=new Date(n),[h,m]=s.time.split(':');d.setDate(d.getDate()+(s.day-d.getDay()+7)%7);d.setHours(h,m,0,0);if(d<n)d.setDate(d.getDate()+7);return{s,d}}).sort((a,b)=>a.d-b.d)[0]}
-const art=`<svg viewBox="0 0 700 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plavi stol za stolni tenis s reketom i lopticom"><path d="M60 395 640 395 720 430H0z" fill="#8e1322"/><path d="M120 345h16v85h-16zM560 345h16v85h-16z" fill="#1b1013"/><path d="M205 135H495L665 345H35z" fill="#1a63c9"/><path d="M350 135H495L665 345H350z" fill="#1757b3"/><path d="M35 345H665v17H35z" fill="#0c3878"/><path d="M205 135H495L665 345H35z" fill="none" stroke="#fff" stroke-width="6"/><path d="M350 135V345" stroke="#fff" stroke-width="3"/><path d="M118 176H582V222H118z" fill="#10233f" opacity=".72"/><path d="M118 188H582M118 200H582M118 211H582${Array.from({length:38},(_,i)=>`M${130+i*12} 176V222`).join('')}" stroke="#cfe0f7" stroke-width=".7" opacity=".6"/><path d="M116 173H584v7H116z" fill="#fff"/><path d="M110 168h9v60h-9zM581 168h9v60h-9z" fill="#1b1013"/><ellipse cx="262" cy="292" rx="22" ry="6" fill="#0c3878"/><path d="M590 60Q400 20 262 262" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round"/><circle cx="262" cy="262" r="19" fill="#ffb52e"/><path d="M276 249a19 19 0 0 1-28 26 22 22 0 0 0 28-26" fill="#e08a10"/><ellipse cx="500" cy="330" rx="95" ry="14" fill="#0c3878"/><g transform="rotate(-38 500 240)"><path d="M484 300h32l5 92q-21 12-42 0z" fill="#d99a58"/><path d="M501 300h15l5 92q-9 6-20 6z" fill="#b3743a"/><ellipse cx="500" cy="232" rx="76" ry="84" fill="#e9b678"/><path d="M430 224a70 78 0 0 1 140 0q0 44-34 62h-72q-34-18-34-62" fill="#e52b3d"/><path d="M550 172q20 22 20 52 0 44-34 62h-40q58-40 54-114" fill="#bd1c2d"/><path d="M462 288h76l-18 20h-40z" fill="#d99a58"/></g></svg>`;
+const art=`<svg viewBox="0 0 700 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plavi stol za stolni tenis s reketom i lopticom"><path d="M60 395 640 395 720 430H0z" fill="#7fa9c9" opacity=".45"/><path d="M120 345h16v85h-16zM560 345h16v85h-16z" fill="#35526c"/><path d="M205 135H495L665 345H35z" fill="#4c8cc4"/><path d="M350 135H495L665 345H350z" fill="#4381b9"/><path d="M35 345H665v17H35z" fill="#2c5f8e"/><path d="M205 135H495L665 345H35z" fill="none" stroke="#fff" stroke-width="6"/><path d="M350 135V345" stroke="#fff" stroke-width="3"/><path d="M118 176H582V222H118z" fill="#23486a" opacity=".72"/><path d="M118 188H582M118 200H582M118 211H582${Array.from({length:38},(_,i)=>`M${130+i*12} 176V222`).join('')}" stroke="#cfe0f7" stroke-width=".7" opacity=".6"/><path d="M116 173H584v7H116z" fill="#fff"/><path d="M110 168h9v60h-9zM581 168h9v60h-9z" fill="#35526c"/><ellipse cx="262" cy="292" rx="22" ry="6" fill="#2c5f8e"/><path d="M590 60Q400 20 262 262" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round"/><circle cx="262" cy="262" r="19" fill="#f6cf7a"/><path d="M276 249a19 19 0 0 1-28 26 22 22 0 0 0 28-26" fill="#dfae4c"/><ellipse cx="500" cy="330" rx="95" ry="14" fill="#2c5f8e"/><g transform="rotate(-38 500 240)"><path d="M484 300h32l5 92q-21 12-42 0z" fill="#d99a58"/><path d="M501 300h15l5 92q-9 6-20 6z" fill="#b3743a"/><ellipse cx="500" cy="232" rx="76" ry="84" fill="#e9b678"/><path d="M430 224a70 78 0 0 1 140 0q0 44-34 62h-72q-34-18-34-62" fill="#2f6391"/><path d="M550 172q20 22 20 52 0 44-34 62h-40q58-40 54-114" fill="#254f76"/><path d="M462 288h76l-18 20h-40z" fill="#d99a58"/></g></svg>`;
 const V={
 home(){const S=Z.S,n=next(),L=lv(),list=S.posts.filter(p=>L>1||p.pub).sort((a,b)=>b.at-a.at),x=Z.ed?.k==='post'?Z.ed.id:null,c=S.posts.find(p=>p.id===x)||{pub:true};
 return `<section class="band hero"><div><h1>${L?'Bok, '+e(nm(me()).split(' ')[0]):'Igrajte stolni tenis s nama'}</h1><p>${n?`Sljedeći termin: ${e(n.s.name)}, ${DAYS[n.s.day].toLowerCase()} u ${e(n.s.time)}<br>`:''}${e(S.venue)}</p>${btn('go',L?'sessions':'join',L?'Rezerviraj mjesto':'Učlani se')}</div>${art}</section>
