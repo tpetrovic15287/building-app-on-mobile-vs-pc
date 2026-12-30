@@ -2,6 +2,7 @@
 
 - `index.html`: clickable demo with sample data, saved only in the browser.
 - `klub/`: the live site with real accounts (static files, served by GitHub Pages).
+- `novi-dizajn/`: second demo with a more modern look. Same features as the live site, with `mock.js` in place of the database.
 - `supabase/setup.sql`: the database for the live site.
 
 ## Setting up the live site
@@ -15,4 +16,4 @@
 
 ## Changing the live site
 
-Run `./stamp.sh` after changing files in `klub/`, before committing.
+Run `./stamp.sh` after changing files in `klub/` or `novi-dizajn/`, before committing.
